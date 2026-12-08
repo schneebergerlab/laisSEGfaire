@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "chrom-seg"
+name = "laisSEGfaire"
 version = "0.2.0"
 requires-python = ">=3.11"
 dependencies = [
@@ -17,7 +17,7 @@ dependencies = [
 ]
 
 [project.scripts]
-chrom-seg = "chrom_seg.cli:main"
+lsf = "chrom_seg.cli:main"
 
 [tool.setuptools.packages.find]
 include = ["chrom_seg*"]

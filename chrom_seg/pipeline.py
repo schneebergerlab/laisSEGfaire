@@ -20,7 +20,8 @@ from .io import BinnedSequence, load_sample
 from .model import CompartmentHSMM, STATES
 
 
-MODEL_FORMAT = "chrom-seg-two-step"
+MODEL_FORMAT = "laisSEGfaire-two-step"
+LEGACY_MODEL_FORMATS = {"chrom-seg-two-step"}
 MODEL_VERSION = 1
 LOGGER = logging.getLogger(__name__)
 
@@ -223,8 +224,8 @@ def load_model(path: str | Path) -> dict[str, Any]:
     LOGGER.debug("Loading model JSON from %s", path)
     with Path(path).open() as handle:
         document = json.load(handle)
-    if document.get("format") != MODEL_FORMAT:
-        raise ValueError(f"{path} is not a chrom-seg two-step model")
+    if document.get("format") not in LEGACY_MODEL_FORMATS | {MODEL_FORMAT}:
+        raise ValueError(f"{path} is not a laisSEGfaire two-step model")
     if document.get("version") != MODEL_VERSION:
         raise ValueError(
             f"Unsupported model version {document.get('version')}; expected {MODEL_VERSION}"

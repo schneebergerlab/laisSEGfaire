@@ -1,6 +1,7 @@
-# chrom-seg
+# laisSEGfaire
 
-`chrom-seg` segments chromosomes with a single two-step model:
+`laisSEGfaire` segments chromosomes with a single two-step model. Its command-line
+interface is `lsf`:
 
 1. Optional accessory-track HSMMs call regions such as 5S, 45S, NUMT, and
    NUPT.
@@ -19,8 +20,8 @@ Generate a training YAML from the packaged template, then train one model
 jointly across its samples:
 
 ```bash
-chrom-seg init-train --prompt --output train.yaml
-chrom-seg train --config train.yaml --output model.json
+lsf init-train --prompt --output train.yaml
+lsf train --config train.yaml --output model.json
 ```
 
 The only training output is `model.json`. It contains track transformations,
@@ -31,8 +32,8 @@ Generate a prediction YAML from the packaged template, then write a headerless
 BED9 file:
 
 ```bash
-chrom-seg init-predict --model model.json --prompt --output predict.yaml
-chrom-seg predict \
+lsf init-predict --model model.json --prompt --output predict.yaml
+lsf predict \
   --config predict.yaml \
   --model model.json \
   --output col0.segments.bed
@@ -42,8 +43,8 @@ For CPU numerical parallelism, set Torch's thread pool explicitly on either
 command. `--threads` is an alias for `--torch-threads`:
 
 ```bash
-chrom-seg train --config train.yaml --output model.json --torch-threads 8
-chrom-seg predict --config predict.yaml --model model.json --output col0.segments.bed --threads 8
+lsf train --config train.yaml --output model.json --torch-threads 8
+lsf predict --config predict.yaml --model model.json --output col0.segments.bed --threads 8
 ```
 
 This calls `torch.set_num_threads(8)` before HSMM work begins. Leave the option
@@ -59,7 +60,7 @@ The BED `name` field contains the state and `itemRgb` contains its color. IGV
 can display the colors when **Color by → itemRGB** is enabled.
 
 `init-train` and `init-predict` always use the matching Jinja template shipped
-with `chrom-seg`; there is no template-path or context-file option. Use
+with `lsf`; there is no template-path or context-file option. Use
 `--prompt` for guided entry. `init-predict --model` reads the model JSON to
 prepopulate the expected core and accessory track names.
 
@@ -70,7 +71,7 @@ pattern per track normally need overriding. The template expands each pattern
 once for every sample:
 
 ```bash
-chrom-seg init-train \
+lsf init-train \
   --output train.yaml \
   --set 'samples=[col0, tah0, yeg1, zin9]' \
   --set 'sample_track_patterns.centromeric=data/{sample_name}.centromeric.smoothed.bw' \
@@ -87,7 +88,7 @@ two samples. Every training pattern must contain `{sample_name}`.
 Nested `--set` keys use dot notation, for example:
 
 ```bash
-chrom-seg init-train \
+lsf init-train \
   --output train.yaml \
   --set 'samples=[col0]' \
   --set model.max_iterations=50 \
@@ -98,7 +99,7 @@ For non-interactive prediction initialization, provide the sample name and a
 mapping of paths; expected track names come from `--model`:
 
 ```bash
-chrom-seg init-predict \
+lsf init-predict \
   --model model.json \
   --output predict.yaml \
   --set sample=zin9 \
@@ -163,6 +164,6 @@ The project requires Python 3.11+, NumPy, pandas, PyTorch, pomegranate,
 pyBigWig, PyYAML, and Jinja2. In the project environment:
 
 ```bash
-conda activate chrom_seg
+conda activate laisSEGfaire
 python -m pip install -e .
 ```

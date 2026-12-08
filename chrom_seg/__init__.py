@@ -1,4 +1,4 @@
-"""Two-step chromosome segmentation with Torch-backed HSMMs."""
+"""laisSEGfaire: two-step chromosome segmentation with Torch-backed HSMMs."""
 
 __version__ = "0.2.0"
 

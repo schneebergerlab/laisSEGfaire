@@ -16,7 +16,7 @@ from chrom_seg.features import FeaturePreprocessor
 from chrom_seg.hsmm import DenseHSMM
 from chrom_seg.io import BinnedSequence
 from chrom_seg.model import CompartmentHSMM, STATES
-from chrom_seg.pipeline import load_model, merge_segments, predict, train_model
+from chrom_seg.pipeline import MODEL_FORMAT, load_model, merge_segments, predict, train_model
 from chrom_seg.pipeline import configure_torch_threads
 from chrom_seg.templates import (
     build_init_values,
@@ -71,6 +71,11 @@ def test_preprocessor_returns_float32_and_round_trips():
     assert transformed.dtype == np.float32
     assert np.isfinite(transformed).all()
     assert np.allclose(transformed, restored.transform(sequence))
+
+
+def test_cli_and_model_format_use_laissegfaire_branding():
+    assert build_parser().prog == "lsf"
+    assert MODEL_FORMAT == "laisSEGfaire-two-step"
 
 
 def test_merge_segments_only_merges_adjacent_equal_states():
@@ -299,6 +304,7 @@ def test_train_predict_round_trip_writes_only_json_then_bed9(tmp_path):
     train_model(train_path, model_path)
     assert [path.name for path in tmp_path.glob("*.json")] == ["model.json"]
     document = load_model(model_path)
+    assert document["format"] == MODEL_FORMAT
     assert document["states"] == list(STATES)
     assert "duration_probabilities" in document["structural_hsmm"]
     assert document["structural_hsmm"]["min_durations"] == [2, 2, 3]

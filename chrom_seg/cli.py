@@ -30,7 +30,7 @@ def configure_logging(level: str) -> None:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="chrom-seg",
+        prog="lsf",
         description="Two-step accessory/ARM-PERI-CENT chromosome segmentation",
     )
     commands = parser.add_subparsers(dest="command", required=True)
