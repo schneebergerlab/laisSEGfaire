@@ -1,0 +1,45 @@
+# Operating system and editor files
+.DS_Store
+.idea/
+.vscode/
+
+# Python environments, packaging, and caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Jupyter temporary files
+.ipynb_checkpoints/
+
+# Local input tracks and derived analysis output
+data/
+*.bw
+*.bigWig
+results*/
+outputs/
+models/
+*.model.json
+*.segments.bed
+bins.tsv
+preprocessing.npz
+transition_matrix.npy
+duration_probabilities.npy
+emission_parameters.npz
+binary_emission_parameters.npz
+
+# IGV inspection bundles
+*.dummy.fa
+*.dummy.fa.fai
+igv/

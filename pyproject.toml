@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chrom-seg"
+version = "0.2.0"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy",
+    "pandas",
+    "pomegranate>=1.0",
+    "pyBigWig",
+    "PyYAML",
+    "torch",
+    "Jinja2",
+]
+
+[project.scripts]
+chrom-seg = "chrom_seg.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["chrom_seg*"]
+
+[tool.setuptools.package-data]
+chrom_seg = ["templates/*.j2"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
